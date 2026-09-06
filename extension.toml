@@ -1,7 +1,7 @@
 id = "catthode-theme"
 name = "Catthode"
 schema_version = 1
-version = "0.1.0"
+version = "0.1.1"
 authors = ["Catthode"]
 description = "A warm, retro-futuristic OLED theme for Zed"
 repository = "https://github.com/catthode/zed"

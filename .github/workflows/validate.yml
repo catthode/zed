@@ -24,7 +24,7 @@ jobs:
           manifest = tomllib.loads(pathlib.Path("extension.toml").read_text())
           assert manifest["id"] == "catthode-theme"
           assert manifest["schema_version"] == 1
-          assert manifest["version"] == "0.1.0"
+          assert manifest["version"] == "0.1.1"
           assert manifest["repository"] == "https://github.com/catthode/zed"
           assert pathlib.Path("LICENSE").is_file()
           print("Zed extension manifest validation passed")
