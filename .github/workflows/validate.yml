@@ -1,0 +1,37 @@
+name: Validate extension
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  schema:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate extension manifest
+        run: |
+          python - <<'PY'
+          import pathlib
+          import tomllib
+
+          manifest = tomllib.loads(pathlib.Path("extension.toml").read_text())
+          assert manifest["id"] == "catthode"
+          assert manifest["schema_version"] == 1
+          assert manifest["version"] == "0.1.0"
+          assert manifest["repository"] == "https://github.com/catthode/zed"
+          assert pathlib.Path("LICENSE").is_file()
+          print("Zed extension manifest validation passed")
+          PY
+      - name: Validate theme against Zed's current schema
+        run: |
+          pip install --disable-pip-version-check check-jsonschema
+          check-jsonschema \
+            --schemafile https://zed.dev/schema/themes/v0.2.0.json \
+            themes/catthode.json
