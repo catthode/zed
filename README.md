@@ -4,6 +4,8 @@
 
 A complete Catthode theme for Zed's interface, editor, syntax highlighting, terminal, diagnostics, version control, Vim modes, and collaboration cursors.
 
+![Catthode applied in Zed with its true-black editor, warm syntax colors, and project panel](preview/catthode-zed-real.jpeg)
+
 ## Local installation
 
 1. Clone this repository.
