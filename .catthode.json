@@ -1,5 +1,11 @@
 {
   "name": "Zed",
-  "icon": "fa-solid fa-code",
-  "description": "Complete Catthode UI, syntax, terminal, and collaboration theme for Zed."
+  "description": "Complete workbench, syntax, terminal, diagnostics, and collaboration theme.",
+  "keywords": "zed code editor extension theme",
+  "icon": {
+    "glyph": "Z"
+  },
+  "install": {
+    "text": "git clone https://github.com/catthode/zed"
+  }
 }
